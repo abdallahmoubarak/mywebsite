@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { FaArrowDown, FaArrowUp } from "react-icons/fa";
 import type { CityScene } from "@/lib/city/scene";
 import { progressAt } from "@/lib/city/progress";
 
@@ -75,9 +76,9 @@ export default function CityStage({ places, children }: { places: string[]; chil
       </div>
       <div className="stops">{children}</div>
       <div className="guide" role="group" aria-label="Move through the city">
-        <button type="button" aria-label="Previous place" disabled={active === 0} onClick={() => go(active - 1)}>&#8593;</button>
+        <button type="button" aria-label="Previous place" disabled={active === 0} onClick={() => go(active - 1)}><FaArrowUp aria-hidden /></button>
         <span aria-live="polite">{places[active]}</span>
-        <button type="button" aria-label="Next place" disabled={active === places.length - 1} onClick={() => go(active + 1)}>&#8595;</button>
+        <button type="button" aria-label="Next place" disabled={active === places.length - 1} onClick={() => go(active + 1)}><FaArrowDown aria-hidden /></button>
       </div>
     </div>
   );

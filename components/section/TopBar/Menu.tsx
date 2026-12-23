@@ -7,7 +7,7 @@ export default function Menu({
   navItems,
   active,
 }: {
-  navItems: { path: string; name: string }[];
+  navItems: { path: string; name: string; icon: React.ReactNode }[];
   active: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -53,9 +53,10 @@ export default function Menu({
             href={item.path}
             onClick={() => setOpen(false)}
             aria-current={active === item.name ? "page" : undefined}
-            className={`block border-b border-gray-200 py-4 text-xl last:border-0 dark:border-blackgray ${
+            className={`flex items-center gap-4 border-b border-gray-200 py-4 text-xl last:border-0 dark:border-blackgray ${
               active === item.name ? "font-bold" : ""
             }`}>
+            <span aria-hidden>{item.icon}</span>
             {item.name}
           </Link>
         ))}

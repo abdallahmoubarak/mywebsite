@@ -3,6 +3,7 @@ import SectionLayout from "@/components/atom/SectionLayout";
 import SectionTitle from "@/components/atom/SectionTitle";
 import { portfoliosList } from "@/public/data/portfoliosList";
 import Image from "next/image";
+import { FaBriefcase, FaTools } from "react-icons/fa";
 
 export default function About() {
   return (
@@ -20,7 +21,7 @@ export default function About() {
       </SectionLayout>
       <div className="bg-slate-100 dark:bg-zinc-800">
         <SectionLayout>
-          <SectionTitle text="And much more.">I use</SectionTitle>
+          <SectionTitle icon={<FaTools />} text="And much more.">I use</SectionTitle>
           <div className="grid grid-cols-5 gap-3 sm:grid-cols-8 lg:grid-cols-[repeat(16,minmax(0,1fr))]">
             {Array.from({ length: 32 }, (_, i) => (
               <Image
@@ -36,7 +37,7 @@ export default function About() {
         </SectionLayout>
       </div>
       <SectionLayout>
-        <SectionTitle>Portfolios</SectionTitle>
+        <SectionTitle icon={<FaBriefcase />}>Portfolios</SectionTitle>
         <Circles folder="myportfolios" list={portfoliosList} />
       </SectionLayout>
     </>

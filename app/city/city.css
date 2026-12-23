@@ -41,7 +41,7 @@
   width: min(22rem, 100% - 2 * var(--gap)); display: flex; align-items: center; justify-content: space-between;
   background: #191919; border: 1px solid #fff; border-radius: 99px;
 }
-.city-page .guide button { width: 3.5rem; height: 100%; font-size: 1.3rem; border-radius: 99px; }
+.city-page .guide button { display: grid; place-items: center; width: 3.5rem; height: 100%; font-size: 1.3rem; border-radius: 99px; }
 .city-page .guide button:hover:not(:disabled) { background: #444; }
 .city-page .guide button:disabled { color: #666; cursor: default; }
 .city-page .guide span { font-size: 1rem; }

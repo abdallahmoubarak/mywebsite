@@ -1,6 +1,7 @@
 import Button from "@/components/atom/Button";
 import { calendly, whatsapp } from "@/lib/contact";
 import Logo from "@/public/svg/logo";
+import { FaCalendarAlt, FaWhatsapp } from "react-icons/fa";
 import { MdOutlineMailOutline, MdPhoneIphone } from "react-icons/md";
 import SocialMedia from "./SocialMedia";
 
@@ -13,8 +14,8 @@ export default function Footer() {
             Want your business to take a great stride? Let&apos;s talk.
           </h2>
           <div className="flex flex-wrap gap-3 pt-8">
-            <Button primary title="Contact Me" href={whatsapp} />
-            <Button title="Book A Slot" href={calendly} />
+            <Button primary title="Contact Me" icon={<FaWhatsapp />} href={whatsapp} />
+            <Button title="Book A Slot" icon={<FaCalendarAlt />} href={calendly} />
           </div>
         </div>
         <address className="not-italic">

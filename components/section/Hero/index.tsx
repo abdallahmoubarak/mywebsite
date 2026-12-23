@@ -3,7 +3,7 @@ import Button from "@/components/atom/Button";
 import { calendly, whatsapp } from "@/lib/contact";
 import Image from "next/image";
 import { useState } from "react";
-import { FaDownload } from "react-icons/fa";
+import { FaCalendarAlt, FaDownload, FaWhatsapp } from "react-icons/fa";
 
 export default function Hero() {
   // Each theme has its own portrait. A tap on the photo shows the other one.
@@ -46,8 +46,8 @@ export default function Hero() {
           I build apps, business systems and connected devices, from the first idea to daily use.
         </p>
         <div className="mx-auto flex max-w-md gap-3 md:mx-0 md:max-w-none md:pt-10">
-          <Button primary title="Contact Me" href={whatsapp} className="flex-1 px-2 md:flex-none md:px-10" />
-          <Button title="Book A Slot" href={calendly} className="flex-1 px-2 md:flex-none md:px-10" />
+          <Button primary title="Contact Me" icon={<FaWhatsapp />} href={whatsapp} className="flex-1 px-2 max-[374px]:[&>span]:hidden md:flex-none md:px-10" />
+          <Button title="Book A Slot" icon={<FaCalendarAlt />} href={calendly} className="flex-1 px-2 max-[374px]:[&>span]:hidden md:flex-none md:px-10" />
           <a
             href="/data/AbdallahMoubarak.vcf"
             aria-label="Save Contact"

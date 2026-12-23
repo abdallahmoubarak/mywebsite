@@ -1,6 +1,6 @@
 import type { Work } from "@/public/data/work";
 import Image from "next/image";
-import { FaChevronDown, FaExternalLinkAlt, FaFilePdf } from "react-icons/fa";
+import { FaCalendarAlt, FaChevronDown, FaExternalLinkAlt, FaFilePdf, FaInfoCircle } from "react-icons/fa";
 
 export default function WorkCard({ work }: { work: Work }) {
   const pdf = work.link?.includes("drive.google.com");
@@ -15,12 +15,16 @@ export default function WorkCard({ work }: { work: Work }) {
       />
       <div className="min-w-0 flex-1">
         <h3 className="text-lg font-bold leading-snug">{work.title}</h3>
-        {work.date && <p className="text-sm text-gray-600 dark:text-gray-400">{work.date}</p>}
+        {work.date && (
+          <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+            <FaCalendarAlt aria-hidden className="flex-none" /> {work.date}
+          </p>
+        )}
         {work.body && <p className="pt-2">{work.body}</p>}
         {(work.list || work.dImg) && (
           <details className="group pt-2">
             <summary className="flex cursor-pointer list-none items-center gap-2 py-2 font-bold [&::-webkit-details-marker]:hidden">
-              Details
+              <FaInfoCircle aria-hidden /> Details
               <FaChevronDown aria-hidden className="text-sm transition-transform group-open:rotate-180" />
             </summary>
             {work.list && (
