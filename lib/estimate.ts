@@ -24,8 +24,7 @@ export const services: Service[] = [
 export const currencies = [
   { code: "USD", rate: 1 },
   { code: "AED", rate: 3.67 },
-  // Kept from the old site. The official peg is 0.3845, so OMR quotes come out about 22% low.
-  { code: "OMR", rate: 0.3 },
+  { code: "OMR", rate: 0.3845 },
 ];
 
 export function cost(service: Service, quantity: number) {
