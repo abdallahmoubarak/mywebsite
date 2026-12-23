@@ -11,6 +11,11 @@ test("each tier prices every unit at that tier's rate", () => {
   assert.equal(cost(app, 50), 50 * 380);
 });
 
+test("each branding level costs its listed price", () => {
+  const brand = services.find((s) => s.id === "brand")!;
+  assert.deepEqual([0, 1, 2, 3].map((level) => cost(brand, level)), [0, 400, 1200, 2600]);
+});
+
 test("every service has a price up to its maximum", () => {
   for (const s of services) assert.ok(cost(s, s.max) > 0, s.id);
 });

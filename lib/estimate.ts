@@ -13,7 +13,7 @@ export type Service = {
   start: number;
   max: number;
   sizes?: Size[];
-  /** Upper quantity of each tier, then the price per unit inside it (USD). */
+  /** Upper quantity of each tier, then the price per unit inside it, or of the whole level (USD). */
   tiers: [upTo: number, price: number][];
 };
 
@@ -118,7 +118,8 @@ export function describe({ unit, levels }: Service, quantity: number) {
 
 export function cost(service: Service, quantity: number) {
   const tier = service.tiers.find(([upTo]) => quantity <= upTo);
-  return tier ? tier[1] * quantity : 0;
+  if (!tier || !quantity) return 0;
+  return service.levels ? tier[1] : tier[1] * quantity;
 }
 
 /** The range shown to visitors: ten percent below the list price, up to the list price. */
