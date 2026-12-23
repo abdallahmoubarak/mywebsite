@@ -1,0 +1,71 @@
+/* Everything is scoped to .city-page, because Next.js keeps a page's styles loaded after you leave it. */
+.city-page { --gap: 1rem; --top: 4.75rem; color-scheme: dark; }
+.city-page :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* This page is always dark, so the switch would do nothing. */
+.city-page .mode-switcher { visibility: hidden; }
+.city-page > :first-child { background: rgb(25 25 25 / 0.75); }
+/* The bar floats over the city, so the scene starts at the very top. */
+.city-page .city { position: relative; margin-top: calc(-1 * var(--top)); }
+.city-page .stage {
+  position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; isolation: isolate;
+  background: linear-gradient(#191919, #35393c 40%, #7d6a5e 78%, #a07c63);
+}
+.city-page .stage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0;
+  background: linear-gradient(#0f0f0f, #191919 55%, #2c2c2e);
+}
+.city-page .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 45%, rgb(25 25 25 / 0.85)); }
+.city-page .stage picture, .city-page .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.city-page .stage img { width: 100%; height: 100%; object-fit: cover; }
+.city-page .stage canvas { opacity: 0; transition: opacity 0.8s; touch-action: pan-y; cursor: grab; }
+.city-page .city[data-live] canvas { opacity: 1; }
+.city-page .city[data-live] .stage::before { opacity: var(--lit); }
+.city-page .city[data-live] picture { opacity: 0; transition: opacity 0.8s 0.4s; }
+
+.city-page .stops { position: relative; margin-top: -100vh; margin-top: -100lvh; pointer-events: none; }
+.city-page .stop { height: 170vh; height: 170lvh; }
+.city-page .view {
+  position: sticky; top: 0; height: 100vh; height: 100svh; padding: var(--top) var(--gap) 6rem;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 1rem;
+}
+.city-page .view a { pointer-events: auto; }
+.city-page .hero h1, .city-page .finale { font-size: clamp(2rem, 1.2rem + 3.6vw, 3.75rem); line-height: 1.12; font-weight: 700; text-wrap: balance; max-width: 13em; }
+.city-page .hero p { font-size: 1.15rem; line-height: 1.6; max-width: 36ch; }
+.city-page .card { display: grid; gap: 0.6rem; justify-items: start; max-width: 25rem; padding: 1.1rem 1.25rem; background: rgb(25 25 25 / 0.92); border: 1px solid #444; border-radius: 0.75rem; pointer-events: auto; }
+.city-page .card h2 { font-size: 1.5rem; line-height: 1.25; font-weight: 700; }
+.city-page .card p { font-size: 1.1rem; line-height: 1.5; }
+.city-page .card a { padding: 0.5rem 0; font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
+
+.city-page .guide {
+  position: sticky; z-index: 5; bottom: max(1rem, env(safe-area-inset-bottom)); height: 3.25rem; margin: -4.25rem auto 1rem;
+  width: min(22rem, 100% - 2 * var(--gap)); display: flex; align-items: center; justify-content: space-between;
+  background: #191919; border: 1px solid #fff; border-radius: 99px;
+}
+.city-page .guide button { width: 3.5rem; height: 100%; font-size: 1.3rem; border-radius: 99px; }
+.city-page .guide button:hover:not(:disabled) { background: #444; }
+.city-page .guide button:disabled { color: #666; cursor: default; }
+.city-page .guide span { font-size: 1rem; }
+
+@media (min-width: 1024px) { .city-page { --gap: 3rem; --top: 5.5rem; } }
+@media (min-width: 860px), (orientation: landscape) and (max-height: 500px) {
+  .city-page .stage::after { background: linear-gradient(90deg, rgb(25 25 25 / 0.8), transparent 55%); }
+  .city-page .view { justify-content: center; gap: 1.5rem; }
+  .city-page .hero h1, .city-page .finale { font-size: clamp(2rem, 4.1vw, 4rem); max-width: 8.5em; }
+  .city-page .guide { margin-right: var(--gap); }
+}
+/* Phones held sideways */
+@media (orientation: landscape) and (max-height: 500px) {
+  .city-page .view { padding-bottom: 1rem; gap: 0.75rem; }
+  .city-page .hero h1, .city-page .finale { font-size: 1.6rem; }
+  .city-page .hero p, .city-page .card p { font-size: 1rem; }
+  .city-page .card { max-width: 19rem; padding: 0.8rem; gap: 0.3rem; }
+  .city-page .guide { width: 15rem; }
+}
+/* Very short phones: keep the words off the buildings */
+@media (orientation: portrait) and (max-height: 640px) {
+  .city-page .view { gap: 0.6rem; padding-bottom: 5.25rem; }
+  .city-page .hero h1, .city-page .finale { font-size: 1.5rem; }
+  .city-page .hero p, .city-page .card p { font-size: 1rem; line-height: 1.4; }
+  .city-page .stage::after { background: linear-gradient(transparent 25%, rgb(25 25 25 / 0.88) 60%); }
+}
+@media (prefers-reduced-motion: reduce) { .city-page *, .city-page ::before { transition: none !important; } }

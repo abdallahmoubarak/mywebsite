@@ -15,6 +15,10 @@ const withPWA = withPWAInit({
 
 export default withPWA({
   reactStrictMode: false,
+  // Old address still linked from GitHub. It used to open a blank page.
+  redirects: async () => [
+    { source: "/My%20Work", destination: "/mywork", permanent: true },
+  ],
   swcMinify: true,
   compiler: {
     removeConsole: process.env.NODE_ENV !== "development",

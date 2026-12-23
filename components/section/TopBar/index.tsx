@@ -10,7 +10,7 @@ export default function TopBar({ active }: { active: string }) {
         <div className="border-b-2 py-2 border-black dark:border-white md:text-xl lg:text-3xl">
           {active}
         </div>
-        <ul className="flex md:gap-8 lg:gap-12">
+        <ul className="flex gap-4 min-[860px]:gap-8 lg:gap-12">
           {navItems?.map((item, i) => (
             <Link href={item.path} key={i}>
               <li
@@ -33,6 +33,7 @@ const navItems = [
   { path: "/", name: "Home" },
   { path: "/about", name: "About Me" },
   { path: "/mywork", name: "My Work" },
+  { path: "/city", name: "Smart City" },
   { path: "/foryou", name: "For You" },
   { path: "/estimator", name: "Estimator" },
 ];
