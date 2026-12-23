@@ -1,23 +1,23 @@
 import { social } from "@/public/data/social";
-import Image from "next/image";
-import Link from "next/link";
+import { FaBehance, FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+
+const icons = { WhatsApp: FaWhatsapp, LinkedIn: FaLinkedin, GitHub: FaGithub, Behance: FaBehance };
 
 export default function SocialMedia() {
   return (
-    <div className="flex border py-4 px-2 justify-center gap-4 items-center flex-wrap p-4 rounded-xl bg-zinc-800 dark:bg-none">
-      {social.map((item: any, i) => (
-        <Link key={i} href={item.link}>
-          <div className={`cursor-pointer`}>
-            <Image
-              src={`/svg/${item.img}.svg`}
-              width={20}
-              height={20}
-              alt="abdallah mobarak"
-              className="h-auto w-auto"
-            />
-          </div>
-        </Link>
-      ))}
+    <div className="flex gap-2 pt-3">
+      {social.map(({ name, link }) => {
+        const Icon = icons[name];
+        return (
+          <a
+            key={name}
+            href={link}
+            aria-label={name}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-400 text-xl transition-colors hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black">
+            <Icon />
+          </a>
+        );
+      })}
     </div>
   );
 }

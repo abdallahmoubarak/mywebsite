@@ -6,20 +6,13 @@ export default function ModeSwitcher() {
   const { setTheme, resolvedTheme } = useTheme();
 
   return (
-    <>
-      {resolvedTheme === "light" ? (
-        <div
-          onClick={() => setTheme("dark")}
-          className="mode-switcher text-3xl flex items-center justify-center w-9 h-9 rounded-md border border-blackgray cursor-pointer hover:dark:bg-blackgray ">
-          <CiDark />
-        </div>
-      ) : (
-        <div
-          onClick={() => setTheme("light")}
-          className="mode-switcher text-3xl flex items-center justify-center w-9 h-9 rounded-md border border-blackgray cursor-pointer  hover:bg-blackgray ">
-          <CiLight />
-        </div>
-      )}
-    </>
+    <button
+      type="button"
+      aria-label="Switch between light and dark"
+      onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
+      className="mode-switcher flex h-11 w-11 items-center justify-center rounded-full border border-gray-400 text-2xl transition-colors hover:bg-gray-200 dark:border-blackgray dark:hover:bg-blackgray">
+      <CiDark className="dark:hidden" />
+      <CiLight className="hidden dark:block" />
+    </button>
   );
 }

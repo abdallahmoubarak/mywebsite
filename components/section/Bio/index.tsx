@@ -1,29 +1,29 @@
+import Button from "@/components/atom/Button";
 import SectionLayout from "@/components/atom/SectionLayout";
 import SectionTitle from "@/components/atom/SectionTitle";
 import Image from "next/image";
 
 export default function Bio() {
   return (
-    <SectionLayout>
-      <SectionTitle>GPT says</SectionTitle>
-      <div className="flex items-center flex-wrap-reverse gap-8 md:py-4">
-        <div className="flex-[1_1_18rem] md:p-4 rounded-xl md:border border-blackgray md:text-lg text-justify">
-          <p>
-            {
-              "Abdallah Moubarak is a seasoned System, Business & Software Developer known for driving innovation and fostering business growth. With a strong entrepreneurial background, Abdallah has founded successful startups, demonstrated leadership, and delivered numerous scalable projects as a Full-Stack Web Developer. His diverse skill set includes expertise in AI, automation, and project management. Abdallah is committed to continuous learning and is currently pursuing an MBA, further enhancing his business acumen. His goal is to contribute to dynamic organizations, leveraging his extensive experience to drive innovation and success."
-            }
+    <div className="bg-slate-100 dark:bg-zinc-800">
+      <SectionLayout className="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
+        <div>
+          <SectionTitle>Engineer, founder, builder</SectionTitle>
+          <p className="pb-8 lg:text-lg">
+            I trained in Biomedical Engineering and Healthcare Information Technology, then founded my own startups.
+            Today I build full-stack products, with AI and automation where they help, and I manage the projects behind them.
           </p>
+          <Button title="More About Me" href="/about" />
         </div>
-        <div className="flex-[1_1_18rem]">
-          <Image
-            src={"/img/hands.png"}
-            alt="AI"
-            width={777}
-            height={431}
-            className="mx-auto "
-          />
-        </div>
-      </div>
-    </SectionLayout>
+        <Image
+          src="/img/hands.png"
+          alt=""
+          width={2000}
+          height={782}
+          sizes="(max-width: 767px) 100vw, 50vw"
+          className="rounded-2xl bg-black p-4"
+        />
+      </SectionLayout>
+    </div>
   );
 }

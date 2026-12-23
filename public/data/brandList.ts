@@ -1,18 +1,15 @@
-export const brandsList = [
+export const brandsList: { img: string; name: string; url?: string }[] = [
   {
     img: "mobarak",
     name: "Mobarak Perfumes",
-    url: "#",
   },
   {
     img: "academy",
     name: "A+ Academy",
-    url: "#",
   },
   {
     img: "empower",
     name: "Empower Academy",
-    url: "#",
   },
   {
     img: "za-apps",

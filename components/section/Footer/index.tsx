@@ -1,50 +1,40 @@
-import SectionLayout from "@/components/atom/SectionLayout";
-import SocialMedia from "./SocialMedia";
-import Link from "next/link";
-import { MdOutlineMailOutline, MdPhoneIphone } from "react-icons/md";
+import Button from "@/components/atom/Button";
+import { calendly, whatsapp } from "@/lib/contact";
 import Logo from "@/public/svg/logo";
+import { MdOutlineMailOutline, MdPhoneIphone } from "react-icons/md";
+import SocialMedia from "./SocialMedia";
 
 export default function Footer() {
   return (
-    <div className="dark:bg-zinc-800 bg-slate-100 border-t border-slate-200">
-      <SectionLayout>
-        <div className="max-w-xl mx-auto ">
-          <div className="flex flex-wrap gap-y-4 gap-x-12 justify-center md:justify-start">
-            <div className="w-40 h-40 dark:hidden">
-              <Logo />
-            </div>
-            <div className="w-40 h-40 hidden dark:block">
-              <Logo isBlack={true} />
-            </div>
-            <div className="flex-auto">
-              <div className="flex flex-col gap-2 py-2">
-                <div className="border border-zinc-900 dark:border-white py-4 px-4 rounded-lg">
-                  <Link href={"tel:+96170097533"}>
-                    <div className="flex gap-2 items-center">
-                      <span>
-                        <MdPhoneIphone />
-                      </span>{" "}
-                      +961 7009 7533
-                    </div>
-                  </Link>
-                  <Link href={"mailto:abdallah.moubarak92@gmail.com"}>
-                    <div className="flex gap-2 items-center">
-                      <span>
-                        <MdOutlineMailOutline />
-                      </span>
-                      abdallah.moubarak92@gmail.com
-                    </div>
-                  </Link>
-                </div>
-                <SocialMedia />
-              </div>
-            </div>
+    <footer className="border-t border-slate-200 bg-slate-100 dark:border-blackgray dark:bg-zinc-800">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1fr_auto] md:items-end lg:px-12 lg:py-16">
+        <div>
+          <h2 className="max-w-[16em] text-3xl font-bold leading-tight lg:text-5xl">
+            Want your business to take a great stride? Let&apos;s talk.
+          </h2>
+          <div className="flex flex-wrap gap-3 pt-8">
+            <Button primary title="Contact Me" href={whatsapp} />
+            <Button title="Book A Slot" href={calendly} />
           </div>
         </div>
-      </SectionLayout>
-      <div className="dark:bg-blackgray bg-slate-200  text-base  text-center p-1">
-        © All Rights Reserved since 2015
+        <address className="not-italic">
+          <a href="tel:+96170097533" className="flex items-center gap-3 py-2 underline-offset-4 hover:underline">
+            <MdPhoneIphone aria-hidden /> +961 7009 7533
+          </a>
+          <a
+            href="mailto:abdallah.moubarak92@gmail.com"
+            className="flex items-center gap-3 py-2 underline-offset-4 hover:underline">
+            <MdOutlineMailOutline aria-hidden /> abdallah.moubarak92@gmail.com
+          </a>
+          <SocialMedia />
+        </address>
       </div>
-    </div>
+      <div className="mx-auto flex max-w-7xl items-center gap-4 border-t border-slate-300 px-4 py-6 text-sm dark:border-blackgray lg:px-12">
+        <div className="h-10 w-10">
+          <Logo />
+        </div>
+        © Abdallah Moubarak. All rights reserved since 2015.
+      </div>
+    </footer>
   );
 }

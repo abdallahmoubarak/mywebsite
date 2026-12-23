@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import Script from "next/script";
 
-const nunito = Nunito({ weight: "400", subsets: ["latin"] });
+const nunito = Nunito({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Abdallah Moubarak",
@@ -29,7 +29,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={nunito.className}>
+      <body className={`${nunito.className} bg-offwhite text-black dark:bg-black dark:text-offwhite`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

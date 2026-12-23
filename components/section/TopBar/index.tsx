@@ -1,31 +1,34 @@
 import Link from "next/link";
-import Menu from "./Menu";
+import Logo from "@/public/svg/logo";
 import ModeSwitcher from "@/components/atom/ModeSwitcher";
+import Menu from "./Menu";
 
 export default function TopBar({ active }: { active: string }) {
   return (
-    <div className="md:text-lg lg:text-xl px-4 lg:px-12 py-4 bg-opacity-90 sticky z-20 top-0 backdrop-blur-3xl whitespace-nowrap">
-      <Menu active={active} navItems={navItems} />
-      <nav className="hidden md:flex justify-between items-center overflow-auto">
-        <div className="border-b-2 py-2 border-black dark:border-white md:text-xl lg:text-3xl">
-          {active}
-        </div>
-        <ul className="flex gap-4 min-[860px]:gap-8 lg:gap-12">
-          {navItems?.map((item, i) => (
-            <Link href={item.path} key={i}>
-              <li
-                className={`cursor-pointer ${
-                  item.name === active &&
-                  "border-b-2 border-black dark:border-white"
-                }`}>
-                {item.name}
-              </li>
+    <header className="sticky top-0 z-20 whitespace-nowrap bg-offwhite/85 backdrop-blur-xl dark:bg-black/85">
+      <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between px-4 lg:px-12">
+        <Menu active={active} navItems={navItems} />
+        <Link href="/" aria-label="Abdallah Moubarak, home" className="h-11 w-11">
+          <Logo />
+        </Link>
+        <nav className="hidden items-center gap-5 md:flex lg:gap-10 lg:text-lg">
+          {navItems.map((item) => (
+            <Link
+              key={item.path}
+              href={item.path}
+              aria-current={item.name === active ? "page" : undefined}
+              className={`border-b-2 py-2 transition-colors ${
+                item.name === active
+                  ? "border-current font-bold"
+                  : "border-transparent hover:border-gray-400"
+              }`}>
+              {item.name}
             </Link>
           ))}
-          <ModeSwitcher />
-        </ul>
-      </nav>
-    </div>
+        </nav>
+        <ModeSwitcher />
+      </div>
+    </header>
   );
 }
 
@@ -37,11 +40,3 @@ const navItems = [
   { path: "/foryou", name: "For You" },
   { path: "/estimator", name: "Estimator" },
 ];
-
-export const pageTitle: any = {
-  home: "Home",
-  about: "About Me",
-  mywork: "My Work",
-  foryou: "For You",
-  estimator: "Estimator",
-};

@@ -1,25 +1,19 @@
-"use client";
+import { cn } from "@/lib/utils";
 import { ButtonProps } from "@/types/Button.type";
 
-export default function Button({
-  onClick,
-  toggle,
-  title,
-  icon,
-  isFull,
-  className,
-}: ButtonProps) {
+export default function Button({ title, href, primary, icon, className }: ButtonProps) {
   return (
-    <button
-      onClick={onClick}
-      className={`flex  rtl:flex-row-reverse items-center justify-center gap-4 flex-auto max-h-12 h-12 py-2 px-4 rounded-full border text-base dark:border-white border-black ${
-        toggle ? "bg-white text-black" : "bg-black text-white"
-      } font-bold cursor-pointer min-w-[9rem] lg:min-w-[12rem]   
-      ${isFull && "w-full"}
-       whitespace-nowrap hover:bg-gray-600 hover:text-white
-       ${className}`}>
-      {icon && <span>{icon}</span>}
-      <span>{title}</span>
-    </button>
+    <a
+      href={href}
+      className={cn(
+        "inline-flex h-12 items-center justify-center gap-3 whitespace-nowrap rounded-full border border-black px-6 text-base font-bold transition-colors dark:border-white",
+        primary
+          ? "bg-black text-white hover:bg-blackgray dark:bg-white dark:text-black dark:hover:bg-gray-300"
+          : "hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black",
+        className,
+      )}>
+      {icon}
+      {title}
+    </a>
   );
 }

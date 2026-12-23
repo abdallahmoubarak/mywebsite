@@ -1,55 +1,65 @@
 "use client";
-import { useState } from "react";
-import { FiMenu } from "react-icons/fi";
+import { useEffect, useRef, useState } from "react";
+import { FiMenu, FiX } from "react-icons/fi";
 import Link from "next/link";
-import ModeSwitcher from "@/components/atom/ModeSwitcher";
 
 export default function Menu({
   navItems,
   active,
 }: {
-  navItems: any;
+  navItems: { path: string; name: string }[];
   active: string;
 }) {
   const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    addEventListener("keydown", close);
+    return () => removeEventListener("keydown", close);
+  }, [open]);
 
   return (
-    <>
-      <div className=" md:hidden cursor-pointer flex justify-between">
-        <div className="text-4xl" onClick={() => setOpen(true)}>
-          <FiMenu />
-        </div>
-        <ModeSwitcher />
-      </div>
-
-      <>
-        <div
-          className={`fixed top-0 right-0 w-screen h-screen bg-black opacity-50 z-10 ${
-            open ? "block" : "hidden"
-          }`}
-          onClick={() => setOpen(false)}></div>
-        <div
-          className={`fixed bg-offwhite dark:bg-black bg-opacity-95 h-screen p-4 top-0 w-64 py-10 z-10 transform transition-transform duration-300 ease-in-out left-[-16rem]
-          ${open && "translate-x-full"} `}>
-          <ul className="flex flex-col pt-4">
-            {navItems.map((item: any, i: number) => (
-              <Link key={i} href={item.path}>
-                <li
-                  key={i}
-                  onClick={() => setOpen(false)}
-                  className={`p-1 pt-2 w-fit cursor-pointer 
-                ${
-                  active === item.name &&
-                  "font-bold border-black dark:border-white border-b"
-                }
-                `}>
-                  {item.name}
-                </li>
-              </Link>
-            ))}
-          </ul>
-        </div>
-      </>
-    </>
+    <div className="md:hidden">
+      <button
+        ref={button}
+        type="button"
+        aria-label="Menu"
+        aria-expanded={open}
+        aria-controls="menu"
+        onClick={() => setOpen(!open)}
+        className="flex h-11 w-11 items-center justify-center text-3xl">
+        {open ? <FiX /> : <FiMenu />}
+      </button>
+      <div
+        onClick={() => setOpen(false)}
+        className={`fixed inset-x-0 top-[4.25rem] h-dvh bg-black/60 transition-opacity motion-reduce:transition-none ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+      <nav
+        id="menu"
+        className={`fixed inset-x-0 top-[4.25rem] border-b border-gray-300 bg-offwhite px-4 pb-6 transition-all duration-200 motion-reduce:transition-none dark:border-blackgray dark:bg-black ${
+          open ? "visible opacity-100" : "invisible -translate-y-3 opacity-0"
+        }`}>
+        {navItems.map((item) => (
+          <Link
+            key={item.path}
+            href={item.path}
+            onClick={() => setOpen(false)}
+            aria-current={active === item.name ? "page" : undefined}
+            className={`block border-b border-gray-200 py-4 text-xl last:border-0 dark:border-blackgray ${
+              active === item.name ? "font-bold" : ""
+            }`}>
+            {item.name}
+          </Link>
+        ))}
+      </nav>
+    </div>
   );
 }

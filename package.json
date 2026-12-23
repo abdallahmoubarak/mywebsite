@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --test lib/city/progress.test.ts"
+    "test": "node --test lib/city/progress.test.ts lib/estimate.test.ts"
   },
   "dependencies": {
     "@ducanh2912/next-pwa": "^9.6.0",

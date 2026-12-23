@@ -1,5 +1,5 @@
 /* Everything is scoped to .city-page, because Next.js keeps a page's styles loaded after you leave it. */
-.city-page { --gap: 1rem; --top: 4.75rem; color-scheme: dark; }
+.city-page { --gap: 1rem; --top: 4.25rem; color-scheme: dark; }
 .city-page :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 /* This page is always dark, so the switch would do nothing. */
 .city-page .mode-switcher { visibility: hidden; }
@@ -46,7 +46,7 @@
 .city-page .guide button:disabled { color: #666; cursor: default; }
 .city-page .guide span { font-size: 1rem; }
 
-@media (min-width: 1024px) { .city-page { --gap: 3rem; --top: 5.5rem; } }
+@media (min-width: 1024px) { .city-page { --gap: max(3rem, 50vw - 37rem); } }
 @media (min-width: 860px), (orientation: landscape) and (max-height: 500px) {
   .city-page .stage::after { background: linear-gradient(90deg, rgb(25 25 25 / 0.8), transparent 55%); }
   .city-page .view { justify-content: center; gap: 1.5rem; }

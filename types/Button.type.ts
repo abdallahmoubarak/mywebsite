@@ -1,8 +1,8 @@
 export interface ButtonProps {
-  title: String;
-  toggle?: Boolean;
-  isFull?: true;
+  title: string;
+  href: string;
+  /** Filled: the main action. Otherwise outlined. */
+  primary?: boolean;
   icon?: React.ReactNode;
-  onClick?: () => void;
   className?: string;
 }

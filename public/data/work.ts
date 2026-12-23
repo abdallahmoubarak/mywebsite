@@ -1,14 +1,19 @@
-export const myWorkCategory = [
-  "I worked as",
-  "Websites",
-  "Publication & projects",
-];
+export type Work = {
+  title: string;
+  img: string;
+  date?: string;
+  body?: string;
+  list?: string[];
+  /** Larger image, shown when the card is opened. */
+  dImg?: string;
+  link?: string;
+};
 
-export const workList = [
+export const workList: Work[] = [
   {
     title: "Instructor",
     img: "process",
-    body: "I teached many materials for all of the study stages, such as physics, math, arabic, programing, and english. I always think about new ways to teach effectively.",
+    body: "I taught physics, math, Arabic, programming and English at every school level, always looking for more effective ways to teach.",
     list: [
       "Interest and explanation",
       "Concern and respect for students and student learning",
@@ -17,234 +22,164 @@ export const workList = [
       "Independence, control and active engagement",
       "Learning from students",
     ],
-    link: "https://drive.google.com/file/d/1ievIWqegPQZxNKFWLRHu1P8Cfj2pzgjZ/view?usp=drivesdk",
-    linkText:
-      "Reference: Ramsden, P.(1992). Learning to Teach in Higher Education. New York: Routledge.",
-    icon: "pdf",
   },
   {
     title: "Advertisement Supervisor",
     img: "Mobily",
-    body: "I managed the advertisment in tehran airport, for mobilys SIMcard, my job was to manage advertisment room in one month before Hajs time.",
-    link: "http://www.mobily.com.sa",
-    linkText: "Website",
-    icon: "web",
+    body: "I managed the advertising room for Mobily SIM cards at Tehran airport during the month before Hajj.",
   },
   {
     title: "Nuclear Imaging Technician",
     img: "NuclearM",
-    body: "I worked as a nuclear imaging technician in NOOR Nuclear Medical Institute, it is in Qom, Iran. I did my university project depend on my work in this center, I get a certification from Dr. Olamaei, I made for them new ways to manage somethings.",
+    body: "I worked at the NOOR Nuclear Medical Institute in Qom, Iran. My university project came out of this work, Dr. Olamaei certified it, and I introduced new ways to run parts of the center.",
     dImg: "Scan10001",
   },
   {
     title: "Business Developer",
     img: "Bman",
-    body: "The passion and the perseverance made me perfect in many fields, some of those passions I have, are the business challenges .",
+    body: "Passion and perseverance took me through many fields. Business challenges are the ones I enjoy most.",
   },
   {
-    title: "Network Scientest",
+    title: "Network Scientist",
     img: "Topological",
-    body: "The description is comming soon",
   },
   {
     title: "Project Manager",
     img: "process",
-    body: "The description is comming soon",
   },
 ];
 
-export const websites = [
+export const websites: Work[] = [
   {
     title: "Mobarak perfumes",
     date: "2010 - 2015",
     img: "Mobarak",
-    body: "This company, Express your personal style in a whole new way, therefore we create the best easiest way for perfume lovers to choose, testing at home is our sign, just contact us and the tester stand will serve for you, to make sure that you get best perfume aroma in your hand.",
-    link: "#",
-    linkText: "Visit the Website",
-    icon: "web",
+    body: "A perfume company built around testing at home. Contact us and the tester stand comes to you, so you choose the right perfume with confidence.",
   },
   {
     title: "Baqyatollah Medical Center",
     date: "2016",
     img: "Baqyatollah",
-    body: "This medical center is in Qom,Iran city, and their site is in progress.",
-    link: "#",
-    linkText: "Visit the Website",
-    icon: "web",
+    body: "A website for a medical center in Qom, Iran.",
   },
   {
     title: "Emam Hadi (as) Institute",
     date: "2017",
     img: "Emam",
-    body: "This center is an educational institute in Tehran,Iran city, I am working on internal intgration of educational system, and on all of thier systematic processings (management and educational); their site now is on progress. ",
-    link: "#",
-    linkText: "Visit the Website",
+    body: "An educational institute in Tehran, Iran. I worked on integrating its educational system and its management processes.",
   },
   {
     title: "A+ Tutoring",
     date: "2017",
     img: "APlusTutor",
-    body: "This page promote my Tutoring skills, and help me to reach my students online.",
-    link: "#",
-    linkText: "Visit the Website",
-    icon: "web",
+    body: "A page that promoted my tutoring and helped students reach me online.",
   },
 
   {
     title: "Empower Academy",
     date: "2017",
     img: "Empower",
-    body: "This was the start of admission in my new project of making Empower Academy, It was about learning FrontEnd programming Basics.",
-    link: "#",
-    linkText: "Visit the Website",
-    icon: "web",
+    body: "The admission page that launched Empower Academy, my project for teaching front-end basics.",
   },
   {
-    title: "Beirut Resturant",
+    title: "Beirut Restaurant",
     date: "2018",
     img: "Beirut",
-    body: "React, Sass, express and Nodejs, this is my big start in this compass. ",
-    link: "#",
-    linkText: "Visit the Website",
-    icon: "web",
+    body: "React, Sass, Express and Node.js. My big start with this stack.",
   },
   {
     title: "Za-apps",
     date: "2018 - 2020",
     img: "Za-apps",
-    body: "Za-apps wait for more, the lovely world of technology",
+    body: "The home of my Za products.",
     link: "https://za-apps.vercel.app",
-    linkText: "Visit the Website",
-    icon: "web",
   },
   {
     title: "Za-Market",
     date: "2020 - 2022",
     img: "Za-Market",
-    body: "The Nextjs and what is the Next",
+    body: "An online market built with Next.js.",
     link: "https://za-market.vercel.app",
-    linkText: "Visit the Website",
-    icon: "web",
   },
   {
     title: "Drop Cafe",
     date: "2019",
     img: "Drop-Cafe",
-    body: "Za-apps wait for more, the lovely world of technology: then the menu of a Cafe",
+    body: "A digital menu for a cafe.",
     link: "https://drop-cafe.vercel.app",
-    linkText: "Visit the Website",
-    icon: "web",
   },
   {
-    title: "Za menu",
+    title: "Za Menu",
     date: "2020 - 2022",
     img: "Za-Menu",
-    body: "",
     link: "https://za-menu.vercel.app",
-    linkText: "Visit the Website",
-    icon: "web",
   },
   {
     title: "Moge Tee",
     date: "2020",
     img: "MogeTee",
-    body: "Za-apps wait for more, the lovely world of technology: then the menu of a Cafe",
+    body: "A digital menu for a tea shop.",
     link: "https://mogetee.vercel.app",
-    linkText: "Visit the Website",
-    icon: "web",
   },
   {
     title: "EMR",
     date: "2021",
     img: "EMR",
-    body: "",
     link: "https://emr.vercel.app",
-    linkText: "Visit the Website",
-    icon: "web",
   },
   {
     title: "Al Tanoor",
     date: "2021",
     img: "Altanoor",
-    body: "",
     link: "https://altanoor.vercel.app",
-    linkText: "Visit the Website",
-    icon: "web",
   },
   {
-    title: "SMART CRYSTAL",
+    title: "Smart Crystal",
     date: "2019 - 2022",
     img: "sc",
-    body: "",
     link: "https://smart-crystal.vercel.app",
-    linkText: "Visit the Website",
-    icon: "web",
   },
   {
     title: "HAQQ",
     date: "2023 - 2024",
     img: "Haqq",
-    body: "",
     link: "https://haqq.me",
-    linkText: "Visit the Website",
-    icon: "web",
   },
   {
     title: "Epoxy Resin Center",
     date: "2023",
     img: "Epoxy",
-    body: "This application is specifically designed for mobile, and it is published on app store and play store",
+    body: "A mobile app, published on the App Store and Google Play.",
     link: "https://epoxyresincenter.com",
-    linkText: "Visit the Website",
-    icon: "web",
   },
 ];
 
-export const publications = [
+export const publications: Work[] = [
   {
     title: "Improving the Robustness of Multiplex Network",
     img: "Network",
-    body: "This is my master project, the description is comming soon",
-    category: "Publication & projects",
-    link: "https://drive.google.com/file/d/1iuDdgAQi7_Xr2uHRqDE9I519UUY23YEs/view?usp=drivesdk",
-    linkText: "Download the File",
-    icon: "pdf",
+    body: "My master's project.",
   },
 
   {
     title: "Image Processing in Nuclear Medicine DTPA Renal-scan",
     img: "Kidney",
-    body: "This project is important to improve the skills of future engineers in image processing, on other hand it will improve doctors diagnose and understanding of our bodies. It is important to draw this type of works from the large companies to engineers who want to work on a similar projects, and it will give them the courage to have a new ideas.",
-    category: "Publication & projects",
+    body: "Image processing for renal scans, to help doctors diagnose. It also opens this kind of work, usually kept inside large companies, to engineers who want to build similar projects.",
     link: "https://drive.google.com/file/d/1id9QMBTolRWRx6H-07mdnCFBDaLGrNLQ/view?usp=drivesdk",
-    linkText: "Download the File",
-    icon: "pdf",
   },
   {
     title: "The Complete English Grammar book",
     img: "Eng",
-    body: "I get a result in my studies, If you want to learn a new language you must have knowledge of its grammar, therefore I started typing this video series, I am going to make this book easy to starter english auditor.",
-    category: "Publication & projects",
+    body: "You cannot learn a language without its grammar, so I wrote this book to make English easy for beginners.",
     link: "https://drive.google.com/file/d/1iiA71ySO3gwQ6l_nP6_xDBJlU4p-tPSI/view?usp=drivesdk",
-    linkText: "Download the File",
-    icon: "pdf",
   },
   {
     title: "Network data transfer between doctor and patient",
     img: "C",
-    body: "This project was for a computer network course, I was passionate to transfer a serial data from the patient to the doctor, and I do that in a best complet way, this is can be use to transfer the life signals EXG.",
-    category: "Publication & projects",
-    link: "https://drive.google.com/file/d/1iTIb0KSsC5RBYOemT3FT0JghHiASiNkP/view?usp=drivesdk",
-    linkText: "Read Persian Version",
-    icon: "pdf",
+    body: "A computer networks course project that sends serial data, such as vital signs, from the patient to the doctor.",
   },
   {
     title: "Electrical wheelchair project",
     img: "ele",
-    body: "This project was for a computer network course, I was passionate to transfer a serial data from the patient to the doctor, and I do that in a best complet way, this is can be use to transfer the life signals EXG.",
-    category: "Publication & projects",
-    link: "https://drive.google.com/file/d/1ievcuEXliLMGd_Az92k_fKIGyUkwiuCx/view?usp=drivesdk",
-    linkText: "Read persian version",
-    icon: "pdf",
   },
 ];

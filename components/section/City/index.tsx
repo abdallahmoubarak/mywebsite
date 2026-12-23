@@ -2,10 +2,8 @@ import Button from "@/components/atom/Button";
 import SectionLayout from "@/components/atom/SectionLayout";
 import SectionTitle from "@/components/atom/SectionTitle";
 import { places } from "@/lib/city/places";
-import Link from "next/link";
+import { calendly, whatsapp } from "@/lib/contact";
 import CityStage from "./CityStage";
-
-const whatsapp = "https://wa.me/96170097533";
 
 export default function City() {
   return (
@@ -34,12 +32,8 @@ export default function City() {
           <div className="view">
             <h2 className="finale">One roof at a time, the whole city comes on</h2>
             <div className="flex flex-wrap gap-4 max-w-md">
-              <Link className="flex-auto flex" href={whatsapp}>
-                <Button title="Contact Me" />
-              </Link>
-              <Link className="flex-auto flex" href="https://calendly.com/abdallah-moubarak/business">
-                <Button title="Book A Slot" toggle={true} />
-              </Link>
+              <Button primary title="Contact Me" href={whatsapp} />
+              <Button title="Book A Slot" href={calendly} />
             </div>
           </div>
         </section>
@@ -50,7 +44,7 @@ export default function City() {
         <div className="grid gap-4 py-4 md:grid-cols-2">
           {places.map((p) => (
             <article key={p.slug} id={p.slug} className="scroll-mt-24 rounded-xl border border-blackgray p-4 md:p-6 md:text-lg first:md:col-span-2">
-              <h2 className="text-xl lg:text-2xl font-bold">{p.name}</h2>
+              <h3 className="text-xl lg:text-2xl font-bold">{p.name}</h3>
               <p className="py-3 max-w-prose">{p.about}</p>
               <ul className="list-disc pl-5 space-y-1 max-w-prose">
                 {p.built.map((item) => (
