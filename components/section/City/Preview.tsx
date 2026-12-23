@@ -20,7 +20,7 @@ export default function Preview() {
           A smart city, built from the bottom up
         </h2>
         <p className="max-w-sm py-4 md:max-w-[15rem] lg:max-w-sm lg:text-lg">
-          Warshe starts with the water on one roof and grows street by street. Walk through it in 3D.
+          Water Monster is the sensor on the roof. Warshe is the platform that connects the city. See it in 3D.
         </p>
         <span className="inline-flex items-center gap-3 font-bold underline underline-offset-8">
           Enter the city

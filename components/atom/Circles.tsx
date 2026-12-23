@@ -9,7 +9,7 @@ export default function Circles({
   list: { img: string; name: string; url?: string }[];
 }) {
   return (
-    <ul className="grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 lg:grid-cols-8">
+    <ul className="grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 lg:grid-cols-9">
       {list.map(({ img, name, url }) => {
         const content = (
           <>

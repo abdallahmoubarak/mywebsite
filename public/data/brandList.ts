@@ -36,4 +36,9 @@ export const brandsList: { img: string; name: string; url?: string }[] = [
     name: "Water Monster",
     url: "https://watermonster.io",
   },
+  {
+    img: "warshe",
+    name: "Warshe",
+    url: "https://warshe.online",
+  },
 ];

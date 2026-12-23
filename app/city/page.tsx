@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import "./city.css";
 
 const title = "A smart city, built from the bottom up | Abdallah Moubarak";
-const description = "Warshe is a smart city platform that starts with the water on one roof and grows street by street. Walk through it in 3D.";
+const description = "Water Monster is the sensor on the roof. Warshe is the smart city platform that connects it to the street and the stores. Walk through it in 3D.";
 
 export const metadata: Metadata = {
   title,

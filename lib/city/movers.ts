@@ -7,7 +7,7 @@ const smooth = (n: number) => clamp(n) ** 2 * (3 - 2 * clamp(n));
 
 type Mover = { group: THREE.Object3D; update: (progress: number, time: number) => void };
 
-/** Rooftop tank: scrolling through the Warshe stop fills it, and the phone beside it agrees. */
+/** Rooftop tank: scrolling through the Water Monster stop fills it, and the phone beside it agrees. */
 function tank(): Mover {
   const kit = new Kit();
   kit.tube(1.02, 1.02, 0.1, [0, 0, 0], 0xf5f1e8, 28);

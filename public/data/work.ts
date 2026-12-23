@@ -152,6 +152,18 @@ export const websites: Work[] = [
     body: "A mobile app, published on the App Store and Google Play.",
     link: "https://epoxyresincenter.com",
   },
+  {
+    title: "Water Monster",
+    img: "watermonster",
+    body: "The sensor. It mounts on the water tank and reports the level in real time.",
+    link: "https://watermonster.io",
+  },
+  {
+    title: "Warshe",
+    img: "warshe",
+    body: "The smart city platform. It takes the sensor's reading, alerts the owner, finds a trusted provider and runs the local stores.",
+    link: "https://warshe.online",
+  },
 ];
 
 export const publications: Work[] = [

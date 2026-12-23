@@ -158,7 +158,7 @@ export function buildBlock() {
   for (const n of neighbours) roofClutter(n, house(n));
   heritage(-10.4, -1.2);
 
-  // Stop 1: the Warshe building. The tank itself moves, so it lives in movers.ts.
+  // Stop 1: the building with the Water Monster sensor. The tank itself moves, so it lives in movers.ts.
   const warshe: House = { x: 1, z: -1.5, w: 5, d: 4.4, floors: 5 };
   house(warshe, 0xf4e6cf);
   kit.box([1.3, 1.1, 1.3], [-0.6, 5.75, -2.9], 0xe5d2b4);

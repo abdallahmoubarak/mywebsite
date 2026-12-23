@@ -12,7 +12,7 @@ export default function City() {
         <section className="stop hero" data-stop>
           <div className="view">
             <h1>A smart city, built from the bottom up</h1>
-            <p>Warshe is the platform I am building. It starts with the water on one roof, then grows street by street.</p>
+            <p>Water Monster is the sensor on the roof. Warshe is the platform that connects it to the street, the stores and the city.</p>
           </div>
         </section>
         {places.map((p) => (
