@@ -13,7 +13,7 @@ export default function SocialMedia() {
             key={name}
             href={link}
             aria-label={name}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-400 text-xl transition-colors hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black">
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-400 bg-white text-xl transition-colors hover:bg-black hover:text-white dark:bg-black dark:hover:bg-white dark:hover:text-black">
             <Icon />
           </a>
         );

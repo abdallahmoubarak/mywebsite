@@ -1,15 +1,18 @@
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 
 /** Round logos with their names. Entries without a url are not links. */
 export default function Circles({
   folder,
   list,
+  className,
 }: {
   folder: string;
   list: { img: string; name: string; url?: string }[];
+  className?: string;
 }) {
   return (
-    <ul className="grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 lg:grid-cols-9">
+    <ul className={cn("grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 lg:grid-cols-9", className)}>
       {list.map(({ img, name, url }) => {
         const content = (
           <>
@@ -18,7 +21,7 @@ export default function Circles({
               alt=""
               height={128}
               width={128}
-              className="mx-auto aspect-square w-24 rounded-full border border-gray-300 bg-white object-contain p-1 transition-transform group-hover:scale-105 motion-reduce:transition-none lg:w-28"
+              className="mx-auto aspect-square w-full max-w-[6rem] rounded-full border border-gray-300 bg-white object-contain p-1 transition-transform group-hover:scale-105 motion-reduce:transition-none lg:max-w-[7rem]"
             />
             <span className="block pt-3 text-center text-sm underline-offset-4 group-hover:underline">{name}</span>
           </>

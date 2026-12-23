@@ -13,12 +13,12 @@ export default function Home() {
       <TopBar active="Home" />
       <main>
         <Hero />
+        <Portfolios />
         <SectionLayout>
           <Preview />
         </SectionLayout>
         <Brands />
         <Bio />
-        <Portfolios />
       </main>
       <Footer />
     </>

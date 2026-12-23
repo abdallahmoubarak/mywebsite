@@ -17,7 +17,6 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#191919" }],
   viewport:
     "minimum-scale=1, initial-scale=1, width=device-width, shrink-to-fit=no, viewport-fit=cover",
 };
@@ -32,8 +31,8 @@ export default function RootLayout({
       <body className={`${nunito.className} bg-offwhite text-black dark:bg-black dark:text-offwhite`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange>
           {children}
         </ThemeProvider>
