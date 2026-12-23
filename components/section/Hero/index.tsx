@@ -11,10 +11,10 @@ export default function Hero() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 md:grid md:grid-cols-[58fr_42fr] md:grid-rows-2 md:pt-6 lg:px-12">
-      {/* On phones the portrait stands on the line above the name. */}
+      {/* On phones the portrait stands on the line above the name. A soft studio light sits behind it. */}
       <div
         onClick={() => setSwapped(!swapped)}
-        className="mx-auto mt-2 h-[calc(100svh-15.5rem)] max-h-[150vw] min-h-[18rem] max-w-md md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0 md:h-auto md:max-h-none md:max-w-none">
+        className="mx-auto mt-2 relative isolate before:absolute before:-inset-x-4 before:-top-2 before:bottom-0 before:-z-10 before:bg-[radial-gradient(closest-side_at_50%_40%,#cfccd8,#dcd9e3_35%,#ebe9f0_70%,transparent)] dark:before:bg-[radial-gradient(closest-side_at_50%_40%,#858585,#5c5c5c_35%,#333_70%,transparent)] md:before:-top-6 lg:before:-inset-x-12 h-[calc(100svh-15.5rem)] max-h-[150vw] min-h-[18rem] max-w-md md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0 md:h-auto md:max-h-none md:max-w-none">
         <Image
           alt="Portrait of Abdallah Moubarak"
           src="/img/hero-dark.png"
@@ -33,7 +33,7 @@ export default function Hero() {
           className={`h-full w-full object-cover object-top md:h-auto ${swapped ? "hidden dark:block" : "dark:hidden"}`}
         />
       </div>
-      <div className="mx-auto max-w-md border-y border-black py-3 text-center dark:border-white md:mx-0 md:max-w-none md:self-end md:border-0 md:py-0 md:text-left">
+      <div className="relative mx-auto max-w-md border-y border-black py-3 text-center dark:border-white md:mx-0 md:max-w-none md:self-end md:border-0 md:py-0 md:text-left">
         <h1 className="whitespace-nowrap text-[calc(.4rem+7.3vw)] font-bold leading-tight md:text-5xl lg:text-6xl xl:text-7xl">
           Abdallah Moubarak
         </h1>
